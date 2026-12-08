@@ -31,6 +31,15 @@ public class StoreItem {
         }
         return false;
     }
+    public void restock(int qty){
+        if (qty > 0){
+            stockCount += qty;
+        }
+    }
+    @Overide
+    public String to String(0{
+        return String.format("[%s] %s - $%.2f (Stock %d)", id, name, price, stockCount);
+    }
 }
 
 //some documentation
