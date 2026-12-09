@@ -14,7 +14,7 @@ public class Book extends StoreItem{
     }
     @Overide
     public String toString(){
-        return  supper.toString() + " | Book by + author + " ("+ genre + ")";
+        return supper.toString() + " | Book by + author + " ("+ genre + ")";
     }
     //some more documentations
 }

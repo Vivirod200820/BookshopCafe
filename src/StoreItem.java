@@ -32,7 +32,7 @@ public class StoreItem {
         return false;
     }
     public void restock(int qty){
-        if (qty > 0){
+        if (qty > 0) {
             stockCount += qty;
         }
     }
