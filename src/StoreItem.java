@@ -42,5 +42,4 @@ public class StoreItem {
     }
 }
 
-
 //some documentation
