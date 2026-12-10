@@ -1,8 +1,9 @@
-public class StoreItem {
+public abstract class StoreItem {
     private String id;
     private String name;
     private double price;
     private int stockCount;
+
     public StoreItem(String id, String name, double price, int stockCount){
         this.id = id;
         this.name = name;
@@ -36,8 +37,8 @@ public class StoreItem {
             stockCount += qty;
         }
     }
-    @Overide
-    public String to String(0{
+    @Override
+    public String toString(){
         return String.format("[%s] %s - $%.2f (Stock %d)", id, name, price, stockCount);
     }
 }
