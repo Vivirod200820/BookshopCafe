@@ -1,4 +1,6 @@
 public abstract class StoreItem {
+    // Static variable tracking total StoreItem objects created across the shop
+    private static int totalItemsCreated = 0;
     private String id;
     private String name;
     private double price;
@@ -9,6 +11,7 @@ public abstract class StoreItem {
         this.name = name;
         this.price = price;
         this.stockCount = stockCount;
+        totalItemsCreated++;
     }
     public String getId(){
         return id;
@@ -19,8 +22,18 @@ public abstract class StoreItem {
     public double getPrice(){
         return price;
     }
+    public void setPrice(double price){
+        if (price >= 0){
+            this.price = price;
+        }
+    }
     public int getStockCount(){
         return stockCount;
+    }
+    public void setStockCount(int stockCount){
+        if (stockCount >= 0){
+            this.stockCount = stockCount;
+        }
     }
     public boolean isAvailable(){
         return stockCount > 0;
@@ -37,6 +50,12 @@ public abstract class StoreItem {
             stockCount += qty;
         }
     }
+
+    /**
+     * Algorithmic Complexity Level 4:
+     * Compares this StoreItem reference object to another StoreItem object by price.
+     */
+    public boolean
     @Override
     public String toString(){
         return String.format("[%s] %s - $%.2f (Stock %d)", id, name, price, stockCount);
