@@ -55,7 +55,12 @@ public abstract class StoreItem {
      * Algorithmic Complexity Level 4:
      * Compares this StoreItem reference object to another StoreItem object by price.
      */
-    public boolean
+    public boolean isMoreExpensiveThan(StoreItem other) {
+        if (other == null) {
+            return true;
+        }
+        return this.price > other.getPrice();
+    }
     @Override
     public String toString(){
         return String.format("[%s] %s - $%.2f (Stock %d)", id, name, price, stockCount);
