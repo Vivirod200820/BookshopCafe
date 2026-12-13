@@ -25,7 +25,7 @@ public class Order {
     public String getCustomerName(){
         return customerName;
     }
-    public void setCutomerName(String customerName){
+    public void setCustomerName(String customerName){
         this.customerName = customerName;
     }
     public boolean isMember(){
@@ -68,6 +68,7 @@ public class Order {
         }
         return Math.max(0.0, sum);
     }
+
     public double calculateTotal(double taxRate){
         double subtotal = calculateSubtotal();
         if (isMember){

@@ -13,6 +13,9 @@ public abstract class StoreItem {
         this.stockCount = stockCount;
         totalItemsCreated++;
     }
+    public static int getTotalItemsCreated(){
+        return totalItemsCreated;
+    }
     public String getId(){
         return id;
     }
