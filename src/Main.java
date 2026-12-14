@@ -12,14 +12,15 @@ public class Main {
         catalog.add(new Book("B5", "Before the Coffee Gets Cold", 15.50, 5, "Toshikazu Kawaguchi", "Magical Realsim", 272));
         // Drinks
         catalog.add(new CafeItem("C1", "Iced Vanilla Latte", 5.25, 10, "Drink", true, 190));
-        catalog.add(new CafeItem("C2", "Butter Croissant", 4.00, 6, "Pastry", true)); // uses 2nd constructor
-        catalog.add(new CafeItem("C3", "Honey Lavender Oat Matcha", 6.25, 7, "Drink", false, 180 ));
-        catalog.add(new CafeItem("C4","Brown Sugar Cinnamon Cold Brew", 5.50, 9, "Drink", true, 140 ));
+        catalog.add(new CafeItem("C2", "Honey Lavender Oat Matcha", 6.25, 7, "Drink", false, 180 ));
+        catalog.add(new CafeItem("C3","Brown Sugar Cinnamon Cold Brew", 5.50, 9, "Drink", true, 140 ));
+        catalog.add(new CafeItem("C4", "Strawberry Matcha", 5.50, 10, "Drink", true, 175));
         // Pastries
         catalog.add(new CafeItem("P1", "Warm Butter Croissant", 4.00, 6, "Pastry", true));
         catalog.add(new CafeItem("P2", "Cardamom Cinnamon Bun", 4.75, 5, "Pastry", true, 340));
         catalog.add(new CafeItem("P3", "Almond Pistachio Croissant", 5.25, 4, "Pastry", true, 390));
         catalog.add(new CafeItem("P4", "Matcha White Chocolate Scone", 4.25, 6, "Pastry", false, 310));
+        catalog.add(new CafeItem("P5", "Butter Croissant", 4.00, 6, "Pastry", true)); // uses 2nd constructor
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("=== Welcome to The Page & Pour Bookshop Cafe ===");
@@ -141,7 +142,7 @@ public class Main {
         System.out.println("       ) )   Fresh matcha whisked | Warm pastries   ");
         System.out.println("    ......... Rain tapping gently on the bay window" );
         System.out.println("    |       |]                                      ");
-        System.out.println("    \\       /                                      ");
+        System.out.println("    \\      /                                      ");
         System.out.println("    `_______'                                       ");
         System.out.println("   Warm lights on | Espresso machine humming     "   );
         System.out.println("=====================================================");
