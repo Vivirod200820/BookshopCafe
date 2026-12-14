@@ -135,14 +135,65 @@ public class Main {
                 featuredCafe = (CafeItem) item;
             }
         }
-        System.out.println("\n================================================");
-        System.out.println("         ~ THE PAGE & POUR CAFE FRONT ~          ");
-        System.out.println("      ( (                                        ");
-        System.out.println("       ) )   Fresh matcha whisked | Warm pastries");
-        System.out.println("")
-        System.out.println("   Warm lights on | Expresso machine humming     ");
-        System.out.println("================================================");
+        System.out.println("\n===================================================");
+        System.out.println("           ~ THE PAGE & POUR BOOKSHOP CAFE ~        ");
+        System.out.println("      ( (                                           ");
+        System.out.println("       ) )   Fresh matcha whisked | Warm pastries   ");
+        System.out.println("    ......... Rain tapping gently on the bay window" );
+        System.out.println("    |       |]                                      ");
+        System.out.println("    \\       /                                      ");
+        System.out.println("    `_______'                                       ");
+        System.out.println("   Warm lights on | Espresso machine humming     "   );
+        System.out.println("=====================================================");
 
+        System.out.println("Pick your cozy spot today:");
+        System.out.println("  1. Rainy Bay Window Seat");
+        System.out.println("  2. Velvet Armchair by the Bookshelves");
+        System.out.println("  3. Sunny Garden Patio Table");
+        System.out.println("Where would you like to sit? (1-3): ");
+        String seatChoice = scanner.nextLine().trim();
+
+        String seatName;
+        String recommendedBookId;
+        String recommendedCafeId;
+
+        if (seatChoice.equals("1")){
+            seatName = "Rainy Bay Window Seat";
+            recommendedBookId = "B5";
+            recommendedCafeId = "C3";
+        } else if (seatChoice.equals("2")){
+            seatName = "Velvet Armchair by the Bookshelves";
+            recommendedBookId = "B4";
+            recommendedCafeId = "P2";
+        } else {
+            seatName = "Sunny Garden Patio Table";
+            recommendedBookId = "B1";
+            recommendedCafeId = "C2";
+        }
+
+        StoreItem bookMatch = findById(catalog, recommendedBookId);
+        StoreItem cafeMatch = findById(catalog, recommendedCafeId);
+
+        System.out.println("\nYou're settled into the " + seatName + "!");
+
+        if (bookMatch != null && cafeMatch != null && bookMatch.isAvailable() && cafeMatch.isAvailable()) {
+            double comboPrice = bookMatch.getPrice() + cafeMatch.getPrice() - 1.50;
+            System.out.println("Curated Cozy Pairing for your spot:");
+            System.out.println("  Book : " + bookMatch.getName());
+            System.out.println("  Treat: " + cafeMatch.getName());
+            System.out.printf("  Pairing Bundle Total (includes $1.50 combo discount): $%.2f%n", comboPrice);
+
+            System.out.print("Would you like us to bring this pairing to your table? (yes/no): ");
+            String answer = scanner.nextLine().trim();
+            if (answer.equalsIgnoreCase("yes")) {
+                bookMatch.reduceStock(1);
+                cafeMatch.reduceStock(1);
+                currentOrder.addItem(bookMatch);
+                currentOrder.addItem(cafeMatch);
+                System.out.println("Added " + bookMatch.getName() + " (Stock left: " + bookMatch.getStockCount() + ") and "
+                        + cafeMatch.getName() + " (Stock left: " + cafeMatch.getStockCount() + ") to you order!");
+            }
+        }
         if (featuredBook != null && featuredCafe != null) {
             double pairPrice = featuredBook.getPrice() + featuredCafe.getPrice() - 1.50;
             System.out.println("Today's Reading & Sipping Pairing:");
