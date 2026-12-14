@@ -29,7 +29,8 @@ public class Main {
             System.out.println("3. Add Item to Order by ID");
             System.out.println("4. View Order Summary & Checkout");
             System.out.println("5. Exit");
-            System.out.print("Choose an option (1-5): ");
+            System.out.println("6. Visit Cafe Front & Book Pairings");
+            System.out.print("Choose an option (1-6): ");
 
             String choice = scanner.nextLine().trim();
 
@@ -75,6 +76,8 @@ public class Main {
                 }
                 System.out.printf("Total (with tax & discounts): $%.2f%n", currentOrder.calculateTotal(0.0825));
                 System.out.println("Total Orders Created Today: " + Order.getTotalOrders());
+            } else if (choice.equals("6")) {
+                showCafeFront(catalog, currentOrder, scanner);
             } else if (choice.equals("5")) {
                 running = false;
                 System.out.println("Thanks for visiting The Page & Pour!");
@@ -105,5 +108,47 @@ public class Main {
             }
         }
         return null;
+    }
+
+    /**
+     * Displays a cozy cafe front scence, pairs a Book with a CafeItem,
+     * and lets the user add the pairing straight to their current order.
+     */
+    public static void showCafeFront(ArrayList<StoreItem> catalog, Order currentOrder, Scanner scanner) {
+        Book featuredBook = null;
+        CafeItem featuredCafe = null;
+        for (StoreItem item : catalog) {
+            if (item instanceof Book && featuredBook == null && item.isAvailable()) {
+                featuredBook = (Book) item;
+            } else if (item instanceof CafeItem && featuredCafe == null && item.isAvailable()) {
+                featuredCafe = (CafeItem) item;
+            }
+        }
+        System.out.println("\n================================================");
+        System.out.println("         ~ THE PAGE & POUR CAFE FRONT ~          ");
+        System.out.println("   Warm lights on | Expresso machine humming     ");
+        System.out.println("================================================");
+
+        if (featuredBook != null && featuredCafe != null) {
+            double pairPrice = featuredBook.getPrice() + featuredCafe.getPrice() - 1.50;
+            System.out.println("Today's Reading & Sipping Pairing:");
+            System.out.println("  Book : " + featuredBook.getName() + " by " + featuredBook.getAuthor());
+            System.out.println("  Cafe : " + featuredCafe.getName() + " (" + featuredCafe.getCategory() + ")");
+            System.out.printf("  Combo Deal Price (with $1.50 pairing discount): $%.2f%n", pairPrice);
+
+            System.out.print("Add this pairing to your order? (yes/no): ");
+            String answer = scanner.nextLine().trim();
+            if (answer.equalsIgnoreCase("yes")) {
+                if (featuredBook.reduceStock(1) && featuredCafe.reduceStock(1)) {
+                    currentOrder.addItem(featuredBook);
+                    currentOrder.addItem(featuredCafe);
+                    System.out.println("Added both " + featuredBook.getName() + " and " + featuredCafe.getName() + " to your order!");
+                } else {
+                    System.out.println("Sorry, one of the pairing items just ran out of stock,");
+                }
+            }
+        } else {
+            System.out.println("Our shelves and espresso bar are restocking right now!");
+        }
     }
 }
