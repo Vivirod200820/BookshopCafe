@@ -4,11 +4,22 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         ArrayList<StoreItem> catalog = new ArrayList<>();
+        // Books
         catalog.add(new Book("B1", "Piranesi", 16.50, 5, "Susanna Clarke", "Fantasy", 272));
         catalog.add(new Book("B2", "Atomic Habits", 18.00, 3, "James Clear", "Non-Fiction", 320));
         catalog.add(new Book("B3", "The Hobbit", 14.99, 4, "J.R.R. Tolkien", "Fantasy")); // uses 2nd constructor
+        catalog.add(new Book("B4", "Legends & Lattes", 17.00, 6, "Travis Baldree", "Cozy Fantasy", 304));
+        catalog.add(new Book("B5", "Before the Coffee Gets Cold", 15.50, 5, "Toshikazu Kawaguchi", "Magical Realsim", 272));
+        // Drinks
         catalog.add(new CafeItem("C1", "Iced Vanilla Latte", 5.25, 10, "Drink", true, 190));
         catalog.add(new CafeItem("C2", "Butter Croissant", 4.00, 6, "Pastry", true)); // uses 2nd constructor
+        catalog.add(new CafeItem("C3", "Honey Lavender Oat Matcha", 6.25, 7, "Drink", false, 180 ));
+        catalog.add(new CafeItem("C4","Brown Sugar Cinnamon Cold Brew", 5.50, 9, "Drink", true, 140 ));
+        // Pastries
+        catalog.add(new CafeItem("P1", "Warm Butter Croissant", 4.00, 6, "Pastry", true));
+        catalog.add(new CafeItem("P2", "Cardamom Cinnamon Bun", 4.75, 5, "Pastry", true, 340));
+        catalog.add(new CafeItem("P3", "Almond Pistachio Croissant", 5.25, 4, "Pastry", true, 390));
+        catalog.add(new CafeItem("P4", "Matcha White Chocolate Scone", 4.25, 6, "Pastry", false, 310));
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("=== Welcome to The Page & Pour Bookshop Cafe ===");
@@ -111,8 +122,8 @@ public class Main {
     }
 
     /**
-     * Displays a cozy cafe front scence, pairs a Book with a CafeItem,
-     * and lets the user add the pairing straight to their current order.
+     * Displays a cozy cafe front scene, lets the customer pick a reading nook,
+     * recommends a Book + CafeItem pairing based on mood, and adds it to the order.
      */
     public static void showCafeFront(ArrayList<StoreItem> catalog, Order currentOrder, Scanner scanner) {
         Book featuredBook = null;
@@ -126,6 +137,9 @@ public class Main {
         }
         System.out.println("\n================================================");
         System.out.println("         ~ THE PAGE & POUR CAFE FRONT ~          ");
+        System.out.println("      ( (                                        ");
+        System.out.println("       ) )   Fresh matcha whisked | Warm pastries");
+        System.out.println("")
         System.out.println("   Warm lights on | Expresso machine humming     ");
         System.out.println("================================================");
 
