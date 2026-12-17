@@ -72,7 +72,7 @@ public class Order {
     public double calculateTotal(double taxRate){
         double subtotal = calculateSubtotal();
         if (isMember){
-            subtotal *= 0.99; // 10% member discount
+            subtotal *= 0.90; // 10% member discount
         }
         return subtotal * (1 + taxRate);
     }

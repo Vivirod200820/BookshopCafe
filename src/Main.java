@@ -12,8 +12,8 @@ public class Main {
         catalog.add(new Book("B5", "Before the Coffee Gets Cold", 15.50, 5, "Toshikazu Kawaguchi", "Magical Realsim", 272));
         // Drinks
         catalog.add(new CafeItem("C1", "Iced Vanilla Latte", 5.25, 10, "Drink", true, 190));
-        catalog.add(new CafeItem("C2", "Honey Lavender Oat Matcha", 6.25, 7, "Drink", false, 180 ));
-        catalog.add(new CafeItem("C3","Brown Sugar Cinnamon Cold Brew", 5.50, 9, "Drink", true, 140 ));
+        catalog.add(new CafeItem("C2", "Honey Lavender Oat Matcha", 6.25, 7, "Drink", false, 180));
+        catalog.add(new CafeItem("C3", "Brown Sugar Cinnamon Cold Brew", 5.50, 9, "Drink", true, 140));
         catalog.add(new CafeItem("C4", "Strawberry Matcha", 5.50, 10, "Drink", true, 175));
         // Pastries
         catalog.add(new CafeItem("P1", "Warm Butter Croissant", 4.00, 6, "Pastry", true));
@@ -68,14 +68,16 @@ public class Main {
                     System.out.println("No items matched \"" + keyword + "\".");
                 }
             } else if (choice.equals("3")) {
-                System.out.print("Enter Item ID (e.g., B1, C2): ");
+                System.out.print("Enter Item ID (e.g., B1, C2, P2): ");
                 String idInput = scanner.nextLine().trim();
                 StoreItem selected = findById(catalog, idInput);
-                if (selected != null && selected.reduceStock(1)) {
+                if (selected == null) {
+                    System.out.println("Item ID not found.");
+                } else if (!selected.isAvailable()) {
+                    System.out.println("Sorry, " + selected.getName() + " is OUT OF STOCK!");
+                } else if (selected.reduceStock(1)) {
                     currentOrder.addItem(selected);
-                    System.out.println("Added to order: " + selected.getName());
-                } else {
-                    System.out.println("Item not found or out of stock.");
+                    System.out.println("Added " + selected.getName() + " to your order! (Remaining stock: " + selected.getStockCount() + ")");
                 }
             } else if (choice.equals("4")) {
                 System.out.println("\n" + currentOrder);
@@ -94,7 +96,7 @@ public class Main {
                 running = false;
                 System.out.println("Thanks for visiting The Page & Pour!");
             } else {
-                System.out.println("Invalid option. Please enter 1-5.");
+                System.out.println("Invalid option. Please enter 1-6.");
             }
         }
         scanner.close();
@@ -140,13 +142,13 @@ public class Main {
         System.out.println("           ~ THE PAGE & POUR BOOKSHOP CAFE ~        ");
         System.out.println("      ( (                                           ");
         System.out.println("       ) )   Fresh matcha whisked | Warm pastries   ");
-        System.out.println("    ......... Rain tapping gently on the bay window" );
+        System.out.println("    ......... Rain tapping gently on the bay window");
         System.out.println("    |       |]                                      ");
-        System.out.println("    \\      /                                      ");
-        System.out.println("    `_______'                                       ");
-        System.out.println("   Warm lights on | Espresso machine humming     "   );
+        System.out.println("    `_______'                                      ");
+        System.out.println("   Warm lights on | Espresso machine humming     ");
         System.out.println("=====================================================");
 
+        // seat pairing and combo with discount logic
         System.out.println("Pick your cozy spot today:");
         System.out.println("  1. Rainy Bay Window Seat");
         System.out.println("  2. Velvet Armchair by the Bookshelves");
@@ -158,11 +160,11 @@ public class Main {
         String recommendedBookId;
         String recommendedCafeId;
 
-        if (seatChoice.equals("1")){
+        if (seatChoice.equals("1")) {
             seatName = "Rainy Bay Window Seat";
             recommendedBookId = "B5";
             recommendedCafeId = "C3";
-        } else if (seatChoice.equals("2")){
+        } else if (seatChoice.equals("2")) {
             seatName = "Velvet Armchair by the Bookshelves";
             recommendedBookId = "B4";
             recommendedCafeId = "P2";
@@ -194,27 +196,9 @@ public class Main {
                 System.out.println("Added " + bookMatch.getName() + " (Stock left: " + bookMatch.getStockCount() + ") and "
                         + cafeMatch.getName() + " (Stock left: " + cafeMatch.getStockCount() + ") to you order!");
             }
-        }
-        if (featuredBook != null && featuredCafe != null) {
-            double pairPrice = featuredBook.getPrice() + featuredCafe.getPrice() - 1.50;
-            System.out.println("Today's Reading & Sipping Pairing:");
-            System.out.println("  Book : " + featuredBook.getName() + " by " + featuredBook.getAuthor());
-            System.out.println("  Cafe : " + featuredCafe.getName() + " (" + featuredCafe.getCategory() + ")");
-            System.out.printf("  Combo Deal Price (with $1.50 pairing discount): $%.2f%n", pairPrice);
-
-            System.out.print("Add this pairing to your order? (yes/no): ");
-            String answer = scanner.nextLine().trim();
-            if (answer.equalsIgnoreCase("yes")) {
-                if (featuredBook.reduceStock(1) && featuredCafe.reduceStock(1)) {
-                    currentOrder.addItem(featuredBook);
-                    currentOrder.addItem(featuredCafe);
-                    System.out.println("Added both " + featuredBook.getName() + " and " + featuredCafe.getName() + " to your order!");
-                } else {
-                    System.out.println("Sorry, one of the pairing items just ran out of stock,");
-                }
-            }
         } else {
-            System.out.println("Our shelves and espresso bar are restocking right now!");
+            System.out.println("One of our featured pairing items is currently {OUT OF STOCK]- check Option 1 for full stock!");
         }
     }
 }
+

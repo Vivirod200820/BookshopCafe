@@ -53,7 +53,7 @@ public class Book extends StoreItem{
     }
     @Override
     public String toString(){
-        return super.toString() + " | Book by " + author + " (" + genre + ")";
+        return super.toString() + " | Book by " + author + " (" + genre + ")" + " (" + pageCount + " pgs)";
     }
 }
 

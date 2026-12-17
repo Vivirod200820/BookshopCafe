@@ -69,6 +69,3 @@ public abstract class StoreItem {
         return String.format("[%s] %s - $%.2f (Stock %d)", id, name, price, stockCount);
     }
 }
-
-
-//some documentation

@@ -37,7 +37,7 @@ public class CafeItem extends StoreItem {
 
     /**
      * Brain method: Uses String equalsIgnoreCase and if-else-if
-     * to determine prep time in minutes based on ite category and temperature
+     * to determine prep time in minutes based on its category and temperature
      */
     public int estimatePrepMinutes(){
 if (category.equalsIgnoreCase("Drink") && isIcedOrWarmed){
